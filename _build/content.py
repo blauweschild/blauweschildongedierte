@@ -10,7 +10,7 @@ MAIL = "blauweschildongedierte@gmail.com"
 TRUST = [
     ("timer", "Binnen 24 uur", "bij je ter plaatse"),
     ("shield-check", "Garantie", "op elk resultaat"),
-    ("badge-check", "Gecertificeerd", "vakkundige specialisten"),
+    ("badge-check", "Volgens IPM", "eerst begrijpen, dan bestrijden"),
     ("eye-off", "Discreet", "onopvallende voertuigen"),
 ]
 
@@ -25,23 +25,18 @@ WHY = [
     ("timer", "Snelle service", "Binnen 24 uur bij je ter plaatse. Bij spoed helpen we je dezelfde dag nog, ook in het weekend."),
     ("eye-off", "Discreet", "Onopvallende voertuigen en een rustige werkwijze. Je buren hoeven niet te weten dat wij er zijn."),
     ("shield-check", "Garantie", "Komt het ongedierte binnen de garantieperiode terug? Dan komen we kosteloos terug om het opnieuw te behandelen."),
-    ("award", "Ervaren specialisten", "Gecertificeerde vakmensen met meer dan tien jaar ervaring in ongediertebestrijding en preventie."),
+    ("award", "Eerlijk advies", "Na de inspectie krijg je uitleg over de aanpak en een vrijblijvende offerte met een vaste prijs. Geen verrassingen achteraf."),
 ]
 
 STATS = [
-    ("200+", "Klanten geholpen"),
-    ("10+", "Jaar ervaring"),
+    ("8", "Soorten ongedierte"),
+    ("7", "Provincies"),
     ("7/7", "Bereikbaar 08:00–17:00"),
-    ("4,9", "Google-score"),
+    ("24 uur", "Ter plaatse"),
 ]
 
-REVIEWS = [
-    ("Uitstekende service! Binnen een paar uur waren ze ter plaatse en het rattenprobleem was snel opgelost. Zeer professioneel team.", "Henk Janssen", "Utrecht", "ratten"),
-    ("We hadden al weken last van bedwantsen. Na één behandeling was het probleem volledig verholpen. Heel blij met het resultaat!", "Annemieke van Dijk", "Helmond", "bedwantsen"),
-    ("Snel, discreet en effectief. Het wespennest werd dezelfde dag nog verwijderd. Aanrader!", "Rob Willems", "Veldhoven", "wespen"),
-    ("Na maanden muizenoverlast hebben zij het probleem in één keer opgelost. Ook het huis muisdicht gemaakt. Top service.", "Fatima El Amrani", "Best", "muizen"),
-    ("Goede communicatie en snelle afhandeling van het mierenprobleem. De mieren zijn volledig verdwenen.", "Marco de Groot", "Nuenen", "mieren"),
-]
+# Geen reviews tonen tot er echte (controleerbare) klantbeoordelingen zijn.
+REVIEWS = []
 
 FAQ = [
     ("Wat kost ongediertebestrijding?", "Dat hangt af van het soort ongedierte, hoe ernstig de plaag is en hoe groot de ruimte is. Na de inspectie krijg je een vrijblijvende offerte met een vaste prijs. We werken met duidelijke prijzen, zonder verborgen kosten."),

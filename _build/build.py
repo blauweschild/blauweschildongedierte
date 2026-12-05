@@ -157,7 +157,7 @@ def footer(root):
     <div>
       <a class="brand" href="{u(root)}">{SHIELD}<span>Blauweschild<small>Ongediertebestrijding</small></span></a>
       <p>Ongediertebestrijding voor particulier en zakelijk, door heel Nederland. We zoeken uit waar het vandaan komt, lossen het op en sluiten de toegang af.</p>
-      <ul class="ticks" style="font-size:.9rem;color:var(--text)"><li>{ic("badge-check")}Gecertificeerde specialisten</li><li>{ic("timer")}Spoedservice, 7 dagen per week</li><li>{ic("shield-check")}Preventie volgens IPM</li></ul>
+      <ul class="ticks" style="font-size:.9rem;color:var(--text)"><li>{ic("badge-check")}Garantie op resultaat</li><li>{ic("timer")}Spoedservice, 7 dagen per week</li><li>{ic("shield-check")}Preventie volgens IPM</li></ul>
     </div>
     <div><h2>Ongedierte</h2><ul>{pests}</ul></div>
     <div><h2>Bedrijf</h2><ul>
@@ -180,7 +180,7 @@ def footer(root):
   </div>
   <div class="wrap bottom">
     <span>© 2026 Blauweschild Ongediertebestrijding</span>
-    <span>Gecertificeerd · Discreet · Garantie op resultaat</span>
+    <span>Volgens IPM · Discreet · Garantie op resultaat</span>
   </div>
 </footer>'''
 
@@ -294,12 +294,13 @@ def reviews(only=None):
         f'<figcaption><span class="avatar" aria-hidden="true">{E(initials(n))}</span><span><b>{E(n)}</b><small>{E(PEST[s]["name"])} · {E(c)}</small></span></figcaption></figure>'
         for q, n, c, s in rs)
     if not only and len(rs) % 3:
-        cards += f'<div class="review" style="background:radial-gradient(90% 90% at 100% 0%,color-mix(in srgb,var(--signal) 14%,transparent),transparent 70%),var(--panel);border-color:color-mix(in srgb,var(--signal) 45%,var(--line))">{tile("thumbs-up", "sig")}<div style="display:grid;gap:8px"><h3 style="font-size:1.4rem">Ook zo geholpen worden?</h3><p style="color:var(--muted)">Gemiddeld een 4,9 uit 5 op Google. Plan een inspectie of bel ons direct.</p></div><a class="link" href="{TEL_HREF}">Bel {E(TEL)} {ic("arrow-right")}</a></div>'
+        cards += f'<div class="review" style="background:radial-gradient(90% 90% at 100% 0%,color-mix(in srgb,var(--signal) 14%,transparent),transparent 70%),var(--panel);border-color:color-mix(in srgb,var(--signal) 45%,var(--line))">{tile("thumbs-up", "sig")}<div style="display:grid;gap:8px"><h3 style="font-size:1.4rem">Ook zo geholpen worden?</h3><p style="color:var(--muted)">Plan een inspectie of bel ons direct.</p></div><a class="link" href="{TEL_HREF}">Bel {E(TEL)} {ic("arrow-right")}</a></div>'
     return f'<div class="reviews">{cards}</div>'
 
 
 def score():
-    return f'<span class="score">{stars()}<b>4,9</b> / 5 op Google</span>'
+    # Alleen invullen met een echte, controleerbare score.
+    return ''
 
 
 def faq(items, cols=False):
@@ -556,13 +557,6 @@ def home_main(root):
   </div>
 </section>
 
-<section class="block alt">
-  <div class="wrap">
-    {head("Reviews", "Wat klanten zeggen", None, side=score())}
-    {reviews()}
-  </div>
-</section>
-
 <section class="block">
   <div class="wrap">
     {head("Werkgebied", "Door heel Nederland", "We zijn actief in zeven provincies, van de grachten van Amsterdam tot de akkers van Flevoland. Kies je regio voor meer informatie.", side=f'<a class="btn btn-ghost" href="{u(root, "locaties")}">Alle locaties {ic("arrow-right")}</a>')}
@@ -802,24 +796,23 @@ EXPECT = ["Uitleg over wat er aan de hand is en wat we doen", "Vooraf een duidel
 
 
 def over_main(root):
-    side = side_card("Over ons", "Blauweschild", "Ongediertebestrijding", "shield-check", ("10+ jaar", "ervaring in ongediertebestrijding"),
+    side = side_card("Over ons", "Blauweschild", "Ongediertebestrijding", "shield-check", ("24 uur", "en we zijn bij je ter plaatse"),
                      [("Werkgebied", "Heel Nederland"), ("Voor", "Particulier en zakelijk"), ("Werkwijze", "Volgens IPM")])
     return phero(root, [("Over ons", None)], "Over ons", "Een schild om <em>je huis</em>",
-        "Al meer dan tien jaar je betrouwbare partner in professionele ongediertebestrijding. Gecertificeerd, discreet en altijd gericht op een blijvende oplossing.", side) + trustbar() + \
+        "Je partner in professionele ongediertebestrijding. Discreet, eerlijk en altijd gericht op een blijvende oplossing.", side) + trustbar() + \
         section(head("Ons verhaal", "Waarom Blauweschild bestaat") + f'''<div class="split">
       <div class="prose">
-        <p>Blauweschild is opgericht met één doel: mensen snel en goed helpen bij overlast van ongedierte. Wat klein begon, is uitgegroeid tot een bestrijdingsbedrijf dat door heel Nederland werkt, voor particulieren en bedrijven.</p>
-        <p>Ons team van gecertificeerde specialisten heeft jarenlange ervaring en werkt met de nieuwste technieken en middelen. We vinden dat iedereen recht heeft op een veilige, ongediertevrije leefomgeving, zonder onnodig gif in huis.</p>
-        <p>Onze naam zegt het al: we bestrijden niet alleen wat er nu zit, we zorgen ook dat het niet terugkomt. Daarom zoeken we altijd uit hoe het ongedierte binnenkomt en sluiten we die route af. Met meer dan 200 tevreden klanten en een gemiddelde Google-score van 4,9 uit 5 zijn we trots op het vertrouwen dat klanten in ons hebben.</p>
+        <p>Blauweschild is opgericht met één doel: mensen snel en goed helpen bij overlast van ongedierte. We werken door heel Nederland, voor particulieren en bedrijven.</p>
+        <p>We werken met moderne technieken en middelen. We vinden dat iedereen recht heeft op een veilige, ongediertevrije leefomgeving, zonder onnodig gif in huis.</p>
+        <p>Onze naam zegt het al: we bestrijden niet alleen wat er nu zit, we zorgen ook dat het niet terugkomt. Daarom zoeken we altijd uit hoe het ongedierte binnenkomt en sluiten we die route af.</p>
       </div>
       <div class="card">{tile("hand-heart", "lg")}<h3>Wat je van ons mag verwachten</h3>{checklist(EXPECT)}</div>
     </div>''' + stats()) + \
         section(head("Integrated Pest Management", "Eerst begrijpen, dan bestrijden", "We werken volgens IPM, de internationale standaard voor verantwoorde plaagdierbeheersing. Dat betekent vier stappen, in deze volgorde.") + steps(IPM_STEPS), "alt") + \
         section(head("Onze waarden", "Waar we voor staan", "Vier principes die je terugziet in elke inspectie, elke behandeling en elk gesprek.") + why(VALUES)) + \
-        section(head("Reviews", "Wat klanten zeggen", None, side=score()) + reviews(), "alt") + \
         section(cta(root, "Kennismaken?", f"Bel ons op {E(TEL)} of vraag een inspectie aan. We denken graag met je mee."))
 
-built.append(page("over-ons", "Over ons", "Maak kennis met Blauweschild: meer dan tien jaar ervaring, gecertificeerde specialisten, werken volgens IPM en actief in heel Nederland.", over_main))
+built.append(page("over-ons", "Over ons", "Maak kennis met Blauweschild: ongediertebestrijding volgens IPM, met garantie op resultaat, actief in heel Nederland.", over_main))
 
 
 # --- vacatures
