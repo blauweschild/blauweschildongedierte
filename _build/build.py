@@ -181,7 +181,7 @@ def footer(root):
   </div>
   <div class="wrap bottom">
     <span>© 2026 Blauweschild Ongediertebestrijding · <a href="{u(root, "privacy")}">Privacyverklaring</a></span>
-    <span>Gecertificeerd · Discreet · Garantie op resultaat</span>
+    <span>Volgens IPM · Discreet · Garantie op resultaat</span>
   </div>
 </footer>'''
 
@@ -808,11 +808,11 @@ def over_main(root):
     side = side_card("Over ons", "Blauweschild", "Ongediertebestrijding", "shield-check", ("24 uur", "en we zijn bij je ter plaatse"),
                      [("Werkgebied", "Heel Nederland"), ("Voor", "Particulier en zakelijk"), ("Werkwijze", "Volgens IPM")])
     return phero(root, [("Over ons", None)], "Over ons", "Een schild om <em>je huis</em>",
-        "Je partner in professionele ongediertebestrijding. Gecertificeerd, discreet en altijd gericht op een blijvende oplossing.", side) + trustbar() + \
+        "Je partner in professionele ongediertebestrijding. Discreet, eerlijk en altijd gericht op een blijvende oplossing.", side) + trustbar() + \
         section(head("Ons verhaal", "Waarom Blauweschild bestaat") + f'''<div class="split">
       <div class="prose">
         <p>Blauweschild is opgericht met één doel: mensen snel en goed helpen bij overlast van ongedierte. We werken door heel Nederland, voor particulieren en bedrijven.</p>
-        <p>Ons team van gecertificeerde specialisten werkt met de nieuwste technieken en middelen. We vinden dat iedereen recht heeft op een veilige, ongediertevrije leefomgeving, zonder onnodig gif in huis.</p>
+        <p>We werken met de nieuwste technieken en middelen. We vinden dat iedereen recht heeft op een veilige, ongediertevrije leefomgeving, zonder onnodig gif in huis.</p>
         <p>Onze naam zegt het al: we bestrijden niet alleen wat er nu zit, we zorgen ook dat het niet terugkomt. Daarom zoeken we altijd uit hoe het ongedierte binnenkomt en sluiten we die route af.</p>
       </div>
       <div class="card">{tile("hand-heart", "lg")}<h3>Wat je van ons mag verwachten</h3>{checklist(EXPECT)}</div>
@@ -822,7 +822,7 @@ def over_main(root):
         (section(head("Reviews", "Wat klanten zeggen") + reviews(), "alt") if REVIEWS else "") + \
         section(cta(root, "Kennismaken?", f"Bel ons op {E(TEL)} of vraag een inspectie aan. We denken graag met je mee."))
 
-built.append(page("over-ons", "Over ons", "Maak kennis met Blauweschild: gecertificeerde specialisten, werken volgens IPM en actief in heel Nederland.", over_main))
+built.append(page("over-ons", "Over ons", "Maak kennis met Blauweschild: ongediertebestrijding volgens IPM, met garantie op resultaat en actief in heel Nederland.", over_main))
 
 
 # --- vacatures

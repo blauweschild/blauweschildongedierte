@@ -25,7 +25,7 @@ WHY = [
     ("timer", "Snelle service", "Binnen 24 uur bij je ter plaatse. Bij spoed helpen we je dezelfde dag nog, ook in het weekend."),
     ("eye-off", "Discreet", "Onopvallende voertuigen en een rustige werkwijze. Je buren hoeven niet te weten dat wij er zijn."),
     ("shield-check", "Garantie", "Komt het ongedierte binnen de garantieperiode terug? Dan komen we kosteloos terug om het opnieuw te behandelen."),
-    ("award", "Vakkundige specialisten", "Gecertificeerde vakmensen die ongedierte bij de bron aanpakken en je uitleggen hoe je herhaling voorkomt."),
+    ("award", "Vakkundige aanpak", "We pakken ongedierte bij de bron aan en leggen je uit hoe je herhaling voorkomt."),
 ]
 
 STATS = [
