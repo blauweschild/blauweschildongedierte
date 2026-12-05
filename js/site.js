@@ -1,7 +1,7 @@
 /* Blauweschild – gedeeld script voor alle pagina's */
 (function(){
   const ROOT=document.body.dataset.root||"";
-  const TEL="085 060 5985",MAIL="blauweschildongedierte@gmail.com";
+  const TEL="085 060 5985",MAIL="blauweschildAE@outlook.com";
 
   /* ===== FORMSPREE =====
      Alle formulieren versturen via dit endpoint (https://formspree.io/f/xbgoplzz).

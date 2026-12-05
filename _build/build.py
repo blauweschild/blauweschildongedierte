@@ -168,6 +168,7 @@ def footer(root):
       <li><a href="{u(root, "over-ons")}">Over ons</a></li>
       <li><a href="{u(root, "vacatures")}">Vacatures</a></li>
       <li><a href="{u(root, "contact")}">Contact</a></li>
+      <li><a href="{u(root, "privacy")}">Privacyverklaring</a></li>
     </ul></div>
     <div><h2>Contact</h2>
       <div class="fcontact">
@@ -179,8 +180,8 @@ def footer(root):
     </div>
   </div>
   <div class="wrap bottom">
-    <span>© 2026 Blauweschild Ongediertebestrijding</span>
-    <span>Volgens IPM · Discreet · Garantie op resultaat</span>
+    <span>© 2026 Blauweschild Ongediertebestrijding · <a href="{u(root, "privacy")}">Privacyverklaring</a></span>
+    <span>Gecertificeerd · Discreet · Garantie op resultaat</span>
   </div>
 </footer>'''
 
@@ -298,9 +299,16 @@ def reviews(only=None):
     return f'<div class="reviews">{cards}</div>'
 
 
-def score():
-    # Alleen invullen met een echte, controleerbare score.
-    return ''
+def review_block(root):
+    if not REVIEWS:
+        return ""
+    return f'''<section class="block alt">
+  <div class="wrap">
+    {head("Reviews", "Wat klanten zeggen")}
+    {reviews()}
+  </div>
+</section>
+'''
 
 
 def faq(items, cols=False):
@@ -557,6 +565,7 @@ def home_main(root):
   </div>
 </section>
 
+{review_block(root)}
 <section class="block">
   <div class="wrap">
     {head("Werkgebied", "Door heel Nederland", "We zijn actief in zeven provincies, van de grachten van Amsterdam tot de akkers van Flevoland. Kies je regio voor meer informatie.", side=f'<a class="btn btn-ghost" href="{u(root, "locaties")}">Alle locaties {ic("arrow-right")}</a>')}
@@ -642,7 +651,7 @@ for p in PESTS:
       <div class="card">{tile(ZAKELIJK[0], "lg")}<span class="sub">Zakelijk</span><h3>{E(p["name"])} in je bedrijf</h3><p>{E(p["zakelijk"])}</p><a class="link" href="{u(root, "contact")}#formulier">Vraag een bedrijfsinspectie aan {ic("arrow-right")}</a></div>
     </div>''', nxt())
         if rv:
-            out += section(head("Ervaring", "Wat klanten zeggen", None, side=score()) + rv, nxt())
+            out += section(head("Ervaring", "Wat klanten zeggen") + rv, nxt())
         out += section(head("Veelgestelde vragen", f"Vragen over {E(name_l)}", "De vragen die we het vaakst krijgen. Staat die van jou er niet bij? Bel ons gerust.") + faq(p["faq"], cols=True), nxt())
         out += section(cta(root, f"Hulp nodig bij {E(name_l)}?", "Onze specialisten staan klaar. Bel voor directe hulp of laat je terugbellen, dan plannen we een inspectie.") +
                        head("Ander ongedierte", "Bekijk ook") + pest_tiles(root, p), nxt())
@@ -799,20 +808,21 @@ def over_main(root):
     side = side_card("Over ons", "Blauweschild", "Ongediertebestrijding", "shield-check", ("24 uur", "en we zijn bij je ter plaatse"),
                      [("Werkgebied", "Heel Nederland"), ("Voor", "Particulier en zakelijk"), ("Werkwijze", "Volgens IPM")])
     return phero(root, [("Over ons", None)], "Over ons", "Een schild om <em>je huis</em>",
-        "Je partner in professionele ongediertebestrijding. Discreet, eerlijk en altijd gericht op een blijvende oplossing.", side) + trustbar() + \
+        "Je partner in professionele ongediertebestrijding. Gecertificeerd, discreet en altijd gericht op een blijvende oplossing.", side) + trustbar() + \
         section(head("Ons verhaal", "Waarom Blauweschild bestaat") + f'''<div class="split">
       <div class="prose">
         <p>Blauweschild is opgericht met één doel: mensen snel en goed helpen bij overlast van ongedierte. We werken door heel Nederland, voor particulieren en bedrijven.</p>
-        <p>We werken met moderne technieken en middelen. We vinden dat iedereen recht heeft op een veilige, ongediertevrije leefomgeving, zonder onnodig gif in huis.</p>
+        <p>Ons team van gecertificeerde specialisten werkt met de nieuwste technieken en middelen. We vinden dat iedereen recht heeft op een veilige, ongediertevrije leefomgeving, zonder onnodig gif in huis.</p>
         <p>Onze naam zegt het al: we bestrijden niet alleen wat er nu zit, we zorgen ook dat het niet terugkomt. Daarom zoeken we altijd uit hoe het ongedierte binnenkomt en sluiten we die route af.</p>
       </div>
       <div class="card">{tile("hand-heart", "lg")}<h3>Wat je van ons mag verwachten</h3>{checklist(EXPECT)}</div>
     </div>''' + stats()) + \
         section(head("Integrated Pest Management", "Eerst begrijpen, dan bestrijden", "We werken volgens IPM, de internationale standaard voor verantwoorde plaagdierbeheersing. Dat betekent vier stappen, in deze volgorde.") + steps(IPM_STEPS), "alt") + \
         section(head("Onze waarden", "Waar we voor staan", "Vier principes die je terugziet in elke inspectie, elke behandeling en elk gesprek.") + why(VALUES)) + \
+        (section(head("Reviews", "Wat klanten zeggen") + reviews(), "alt") if REVIEWS else "") + \
         section(cta(root, "Kennismaken?", f"Bel ons op {E(TEL)} of vraag een inspectie aan. We denken graag met je mee."))
 
-built.append(page("over-ons", "Over ons", "Maak kennis met Blauweschild: ongediertebestrijding volgens IPM, met garantie op resultaat, actief in heel Nederland.", over_main))
+built.append(page("over-ons", "Over ons", "Maak kennis met Blauweschild: gecertificeerde specialisten, werken volgens IPM en actief in heel Nederland.", over_main))
 
 
 # --- vacatures
@@ -893,7 +903,7 @@ def contact_main(root):
       <aside class="form-aside">
         <div class="card warn">{tile("phone-call", "sig")}<h3>Liever direct contact?</h3><p>Bel ons, dan plannen we meteen een afspraak. Bij spoed is bellen altijd het snelst.</p><a class="btn btn-spoed" href="{TEL_HREF}">{ic("phone")}Bel {E(TEL)}</a><a class="link" href="mailto:{MAIL}" style="overflow-wrap:anywhere">{ic("mail")}{E(MAIL)}</a></div>
         <div class="card">{tile("list-checks")}<h3>Handig om te vermelden</h3>{checklist(MENTION)}</div>
-        <div class="card">{tile("lock")}<h3>Veilig en vertrouwelijk</h3><p>We gebruiken je gegevens alleen om contact met je op te nemen over je aanvraag. We delen ze niet met anderen.</p></div>
+        <div class="card">{tile("lock")}<h3>Veilig en vertrouwelijk</h3><p>We gebruiken je gegevens alleen om contact met je op te nemen over je aanvraag. Lees meer in onze <a href="{u(root, "privacy")}">privacyverklaring</a>.</p></div>
         <div class="card">
           <h3>Bedrijfsgegevens</h3>
           <dl class="dl">
@@ -927,6 +937,33 @@ def bedankt_main(root):
         section(cta(root, "Is het dringend?", "Wacht dan niet op onze terugbelactie, maar bel ons direct. We helpen je meteen verder."), "alt")
 
 built.append(page("bedankt", "Bedankt", "Bedankt voor je bericht. We nemen zo snel mogelijk contact met je op.", bedankt_main))
+
+# --- privacy
+def privacy_main(root):
+    def blok(h, *ps):
+        return f'<h2 style="font-size:1.35rem;margin-top:28px">{h}</h2>' + "".join(f"<p>{x}</p>" for x in ps)
+    body = (
+        blok("Wie zijn wij",
+             f'Blauweschild Ongediertebestrijding is verantwoordelijk voor de verwerking van je persoonsgegevens via deze website. Vragen over privacy? Mail naar <a href="mailto:{MAIL}">{E(MAIL)}</a> of bel <a href="{TEL_HREF}">{E(TEL)}</a>.') +
+        blok("Welke gegevens we verwerken",
+             "Als je een formulier invult (inspectie, terugbelverzoek of sollicitatie) ontvangen we de gegevens die je zelf invult, zoals je naam, telefoonnummer, e-mailadres, adres of woonplaats en je omschrijving van het probleem. Bel of mail je ons, dan bewaren we de gegevens uit dat gesprek of die e-mail.") +
+        blok("Waarvoor we ze gebruiken",
+             "Alleen om contact met je op te nemen over je aanvraag, een afspraak te plannen, de behandeling uit te voeren en, bij een sollicitatie, je sollicitatie te beoordelen. We verkopen je gegevens niet en gebruiken ze niet voor reclame.") +
+        blok("Wie de gegevens nog meer ziet",
+             "Formulieren worden verstuurd via Formspree (formspree.io), een dienst die het bericht per e-mail aan ons doorstuurt. Onze e-mail loopt via Microsoft (Outlook). Deze partijen verwerken de gegevens alleen in onze opdracht. De website zelf wordt gehost via GitHub Pages.") +
+        blok("Hoe lang we ze bewaren",
+             "Gegevens van aanvragen bewaren we zo lang als nodig is voor de opdracht en de garantieperiode, en daarna alleen als de wet dat verplicht (bijvoorbeeld voor facturen: 7 jaar). Sollicitatiegegevens verwijderen we uiterlijk 4 weken na afloop van de procedure, tenzij je toestemming geeft om ze langer te bewaren.") +
+        blok("Cookies",
+             "Deze website plaatst geen tracking- of advertentiecookies. Als we dat in de toekomst wel doen, vragen we eerst je toestemming.") +
+        blok("Jouw rechten",
+             f'Je mag je gegevens inzien, laten aanpassen of laten verwijderen, en bezwaar maken tegen het gebruik ervan. Stuur daarvoor een e-mail naar <a href="mailto:{MAIL}">{E(MAIL)}</a>. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl" rel="noopener">Autoriteit Persoonsgegevens</a>.')
+    )
+    return phero(root, [("Privacyverklaring", None)], "Privacy", "Privacy&shy;verklaring",
+        "Hoe Blauweschild omgaat met de gegevens die je via deze website, telefoon of e-mail met ons deelt.", buttons="") + \
+        section(f'<div class="prose" style="max-width:760px">{body}<p style="margin-top:28px;color:var(--muted)">Laatst bijgewerkt: december 2026.</p></div>')
+
+built.append(page("privacy", "Privacyverklaring", "Lees hoe Blauweschild Ongediertebestrijding omgaat met je persoonsgegevens.", privacy_main))
+
 
 print(f"{len(built)} pagina's gemaakt (woorden in de hoofdinhoud):")
 for b, w in built:

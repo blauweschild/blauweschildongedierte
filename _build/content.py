@@ -4,7 +4,7 @@
 
 TEL = "085 060 5985"
 TEL_HREF = "tel:+31850605985"
-MAIL = "blauweschildongedierte@gmail.com"
+MAIL = "blauweschildAE@outlook.com"
 
 # Korte balk met zekerheden onder de paginakop
 TRUST = [
@@ -25,17 +25,20 @@ WHY = [
     ("timer", "Snelle service", "Binnen 24 uur bij je ter plaatse. Bij spoed helpen we je dezelfde dag nog, ook in het weekend."),
     ("eye-off", "Discreet", "Onopvallende voertuigen en een rustige werkwijze. Je buren hoeven niet te weten dat wij er zijn."),
     ("shield-check", "Garantie", "Komt het ongedierte binnen de garantieperiode terug? Dan komen we kosteloos terug om het opnieuw te behandelen."),
-    ("award", "Eerlijk advies", "Na de inspectie krijg je uitleg over de aanpak en een vrijblijvende offerte met een vaste prijs. Geen verrassingen achteraf."),
+    ("award", "Vakkundige specialisten", "Gecertificeerde vakmensen die ongedierte bij de bron aanpakken en je uitleggen hoe je herhaling voorkomt."),
 ]
 
 STATS = [
-    ("8", "Soorten ongedierte"),
-    ("7", "Provincies"),
+    ("24 uur", "Binnen 24 uur ter plaatse"),
     ("7/7", "Bereikbaar 08:00–17:00"),
-    ("24 uur", "Ter plaatse"),
+    ("8", "Soorten ongedierte"),
+    ("IPM", "Eerst voorkomen, dan bestrijden"),
 ]
 
-# Geen reviews tonen tot er echte (controleerbare) klantbeoordelingen zijn.
+# Reviews: alleen echte reviews van echte klanten plaatsen (bijv. overgenomen van je
+# Google-bedrijfsprofiel, met toestemming). Verzonnen of niet-controleerbare reviews
+# zijn misleidend en leiden tot afkeuring van Google Ads-advertenties.
+# Vorm: ("tekst", "naam", "plaats", "plaagdier-slug")
 REVIEWS = []
 
 FAQ = [
