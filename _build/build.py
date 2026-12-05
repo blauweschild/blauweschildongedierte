@@ -950,7 +950,7 @@ def privacy_main(root):
         blok("Waarvoor we ze gebruiken",
              "Alleen om contact met je op te nemen over je aanvraag, een afspraak te plannen, de behandeling uit te voeren en, bij een sollicitatie, je sollicitatie te beoordelen. We verkopen je gegevens niet en gebruiken ze niet voor reclame.") +
         blok("Wie de gegevens nog meer ziet",
-             "Formulieren worden verstuurd via Formspree (formspree.io), een dienst die het bericht per e-mail aan ons doorstuurt. Onze e-mail loopt via Google (Gmail). Deze partijen verwerken de gegevens alleen in onze opdracht. De website zelf wordt gehost via GitHub Pages.") +
+             "Formulieren worden verstuurd via Formspree (formspree.io), een dienst die het bericht per e-mail aan ons doorstuurt. Onze e-mail loopt via Microsoft (Outlook). Deze partijen verwerken de gegevens alleen in onze opdracht. De website zelf wordt gehost via GitHub Pages.") +
         blok("Hoe lang we ze bewaren",
              "Gegevens van aanvragen bewaren we zo lang als nodig is voor de opdracht en de garantieperiode, en daarna alleen als de wet dat verplicht (bijvoorbeeld voor facturen: 7 jaar). Sollicitatiegegevens verwijderen we uiterlijk 4 weken na afloop van de procedure, tenzij je toestemming geeft om ze langer te bewaren.") +
         blok("Cookies",

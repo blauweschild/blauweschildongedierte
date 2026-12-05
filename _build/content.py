@@ -4,7 +4,7 @@
 
 TEL = "085 060 5985"
 TEL_HREF = "tel:+31850605985"
-MAIL = "blauweschildongedierte@gmail.com"
+MAIL = "blauweschildAE@outlook.com"
 
 # Korte balk met zekerheden onder de paginakop
 TRUST = [
