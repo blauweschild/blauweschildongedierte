@@ -157,7 +157,7 @@ def footer(root):
     <div>
       <a class="brand" href="{u(root)}">{SHIELD}<span>Blauweschild<small>Ongediertebestrijding</small></span></a>
       <p>Ongediertebestrijding voor particulier en zakelijk, door heel Nederland. We zoeken uit waar het vandaan komt, lossen het op en sluiten de toegang af.</p>
-      <ul class="ticks" style="font-size:.9rem;color:var(--text)"><li>{ic("badge-check")}Garantie op resultaat</li><li>{ic("timer")}Spoedservice, 7 dagen per week</li><li>{ic("shield-check")}Preventie volgens IPM</li></ul>
+      <ul class="ticks" style="font-size:.9rem;color:var(--text)"><li>{ic("badge-check")}Garantie bij muizen en ratten</li><li>{ic("timer")}Spoedservice, 7 dagen per week</li><li>{ic("shield-check")}Preventie volgens IPM</li></ul>
     </div>
     <div><h2>Ongedierte</h2><ul>{pests}</ul></div>
     <div><h2>Bedrijf</h2><ul>
@@ -176,12 +176,13 @@ def footer(root):
         <a href="mailto:{MAIL}">{tile("mail", "sm")}<span><small>E-mail</small>{E(MAIL)}</span></a>
         <div>{tile("clock", "sm")}<span><small>Bereikbaar</small>7 dagen per week, 08:00–17:00</span></div>
         <div>{tile("map-pin", "sm")}<span><small>Werkgebied</small>Heel Nederland</span></div>
+        <div>{tile("house", "sm")}<span><small>Adres</small>Geen bezoekadres, wij komen bij u</span></div>
       </div>
     </div>
   </div>
   <div class="wrap bottom">
     <span>© 2026 Blauweschild Ongediertebestrijding · <a href="{u(root, "privacy")}">Privacyverklaring</a></span>
-    <span>Volgens IPM · Discreet · Garantie op resultaat</span>
+    <span>Volgens IPM · Discreet · Geen bezoekadres, wij komen bij u</span>
   </div>
 </footer>'''
 
@@ -499,7 +500,7 @@ def home_main(root):
       </div>
       <ul class="facts">
         <li>{ic("circle-check")}Binnen 24 uur ter plaatse</li>
-        <li>{ic("circle-check")}Garantie op resultaat</li>
+        <li>{ic("circle-check")}Garantie bij muizen en ratten</li>
         <li>{ic("circle-check")}Preventie volgens IPM</li>
       </ul>
     </div>
@@ -592,7 +593,7 @@ def home_main(root):
 </section>'''
 
 built.append(page("", "Blauweschild Ongediertebestrijding",
-    f"Ongediertebestrijding door heel Nederland. Binnen 24 uur ter plaatse, preventie volgens IPM en garantie op resultaat. Bel {TEL}.",
+    f"Ongediertebestrijding door heel Nederland. Binnen 24 uur ter plaatse, preventie volgens IPM en garantie bij muizen en ratten. Bel {TEL}.",
     lambda r: '<canvas id="scene" aria-hidden="true"></canvas>\n<div id="tags3d" aria-hidden="true"></div>\n' + home_main(r), home=True,
     scripts='\n<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n<script src="js/scene.js"></script>'))
 
@@ -603,7 +604,7 @@ def diensten_main(root):
                      [("Reactie", "Binnen 24 uur"), ("Spoed", '<span class="urg hot">Dezelfde dag</span>'), ("Voor", "Particulier en zakelijk")])
     return phero(root, [("Diensten", None)], "Diensten", "Bestrijding met <em>een plan</em>",
         "Professionele bestrijding van alle soorten ongedierte, voor particulieren en bedrijven. We beginnen altijd met een inspectie, zodat we de oorzaak aanpakken en niet alleen de gevolgen.", side,
-        facts=["Binnen 24 uur hulp", "Garantie op resultaat", "Veilig voor kinderen en huisdieren"]) + trustbar() + \
+        facts=["Binnen 24 uur hulp", "Garantie bij muizen en ratten", "Veilig voor kinderen en huisdieren"]) + trustbar() + \
     section(head("Welk ongedierte?", "Kies het plaagdier", "Klik op een soort voor uitleg over herkennen, risico's, onze aanpak, preventietips en veelgestelde vragen.") + pest_grid(root)) + \
     section(head("Methoden", "Wat we inzetten", "Geen standaard spuitbeurt, maar de juiste methode voor de situatie. Vaak combineren we meerdere methoden voor een blijvend resultaat.") + feat_cards(METHODS), "alt") + \
     section(head("Voor wie", "Particulier en zakelijk", "Thuis wil je vooral snel en discreet geholpen worden. Een bedrijf heeft daarnaast te maken met hygiëne-eisen, openingstijden en rapportage. We stemmen onze aanpak daarop af.") + audience()) + \
@@ -635,7 +636,7 @@ for p in PESTS:
             k += 1
             return alt[k % 2]
         out = phero(root, [("Diensten", "diensten"), (p["name"], None)], p["title"], f"Last van <em>{E(name_l)}</em>?", E(p["lead"]), side,
-                    facts=["Binnen 24 uur hulp", "Garantie op resultaat", "Veilig en effectief"]) + trustbar()
+                    facts=["Binnen 24 uur hulp", "Garantie, afhankelijk van het pakket" if p["slug"] in ("muizen", "ratten") else "Controlebezoek na de behandeling", "Veilig en effectief"]) + trustbar()
         out += section(head("Het probleem", f"Wat je moet weten over {E(name_l)}") + f'''<div class="split">
       <div class="prose"><p>{E(p["intro"])}</p><p>{E(p["intro2"])}</p></div>
       <div style="display:grid;gap:18px"><div class="card warn">{tile("timer", "sig")}<h3>Waarom snel handelen?</h3><p>{E(p["snel"])}</p></div>
@@ -721,8 +722,8 @@ for pr in PROVINCES:
         others = "".join(f'<li><a href="{lu(root, o["slug"])}">{ic("map-pin")}{E(o["name"])}</a></li>' for o in PROVINCES if o is not pr)
         prov_txt = n if pr["slug"] != "utrecht" else "de provincie Utrecht"
         return phero(root, [("Locaties", "locaties"), (n, None)], f"Ongediertebestrijding {n}", f"Ongedierte&shy;bestrijding in <em>{E(n)}</em>",
-                     E(f"Actief in {cl} en heel {prov_txt}. Binnen 24 uur hulp bij ongedierte: effectief, discreet en met garantie op resultaat."), side,
-                     facts=["Binnen 24 uur ter plaatse", "Garantie op resultaat", "Particulier en zakelijk"]) + trustbar() + \
+                     E(f"Actief in {cl} en heel {prov_txt}. Binnen 24 uur hulp bij ongedierte: effectief en discreet."), side,
+                     facts=["Binnen 24 uur ter plaatse", "Wij komen bij u", "Particulier en zakelijk"]) + trustbar() + \
             section(head("De regio", f"Ongedierte in {E(n)}") + f'''<div class="split">
       <div class="prose"><p>{E(pr["intro"])}</p><p>{E(pr["intro2"])}</p><p>Waar je ook woont in {E(n)}: we beginnen met een inspectie, pakken de oorzaak aan en sluiten de toegang af. Zo heb je niet alleen nu, maar ook later geen last meer.</p></div>
       {feat_cards(pr["situaties"], "stack", hz=True)}
@@ -769,18 +770,18 @@ def spoed_main(root):
         f'<a class="card pcard" href="{pu(root, s)}"><div class="card-top">{tile(PEST[s]["icon"], "sig")}<span class="tagline hot">Urgent</span></div><h3>{E(PEST[s]["name"])}</h3><p><strong style="color:var(--text)">Dit kun je alvast doen:</strong> {E(t)}</p><span class="link">Meer over {E(PEST[s]["name"].lower())} {ic("arrow-right")}</span></a>'
         for s, t in SPOED_ADVICE.items())
     spoed_steps = [("phone-call", "Bel ons", "Neem direct telefonisch contact op. We stellen een paar korte vragen en plannen meteen."), ("truck", "Ter plaatse", "Onze specialist komt zo mogelijk dezelfde dag voor een inspectie."),
-                   ("target", "Behandeling", "Directe bestrijding met professionele middelen, veilig voor jou en je gezin."), ("shield-check", "Garantie", "Controle en garantie dat het probleem echt is opgelost.")]
+                   ("target", "Behandeling", "Directe bestrijding met professionele middelen, veilig voor jou en je gezin."), ("shield-check", "Controle", "We controleren of het probleem echt is opgelost. Bij muizen en ratten met garantie, afhankelijk van het pakket.")]
     side = side_card("Spoedlijn", TEL, "7 dagen per week", "siren", ("Vandaag", "nog bij je ter plaatse bij spoed"),
                      [("Open", "08:00–17:00, ook in het weekend"), ("Buiten tijden", "Bel bij spoed gerust")],
                      extra=f'<a class="btn btn-spoed" href="{TEL_HREF}" style="width:100%">{ic("phone-call")}Bel nu</a>')
     return phero(root, [("Spoed", None)], "Spoedservice · 7 dagen per week", "Acute <em>ongedierte</em>&shy;overlast?",
-        "Wacht niet langer. Bij spoed zijn onze specialisten vandaag nog bij je ter plaatse. Snel, professioneel en met garantie op resultaat.", side,
-        facts=["Dezelfde dag ter plaatse", "Ook in het weekend", "Garantie op resultaat"],
+        "Wacht niet langer. Bij spoed zijn onze specialisten vandaag nog bij je ter plaatse. Snel, professioneel en discreet.", side,
+        facts=["Dezelfde dag ter plaatse", "Ook in het weekend", "Wij komen bij u"],
         buttons=f'<div class="actions"><a class="btn btn-spoed" href="{TEL_HREF}">{ic("phone-call")}Bel {E(TEL)}</a><button class="btn btn-ghost" type="button" data-spoed>{ic("phone-incoming")}Laat je terugbellen</button></div>') + trustbar() + \
         section(head("Wanneer is het spoed?", "Hier telt elk uur", "Niet elke plaag is spoed. Maar in deze situaties wil je niet wachten: het risico voor je gezondheid, je woning of je bedrijf is te groot.") + feat_cards(SPOED_WHEN, "cards", "sig")) + \
         section(head("Tot we er zijn", "Dit kun je alvast doen", "Een paar eenvoudige stappen beperken de schade en maken de bestrijding makkelijker. Ga vooral niet zelf aan de slag met spuitbussen.") + f'<div class="pgrid">{cards}</div>', "alt") + \
         section(head("Zo werkt het", "Hoe werkt onze spoedservice?", "Van telefoontje tot oplossing in vier stappen. Je weet steeds waar je aan toe bent.") + steps(spoed_steps) +
-                stats([("Dezelfde dag", "Ter plaatse bij spoed"), ("08:00–17:00", "Dagelijks bereikbaar"), ("7/7", "Ook in het weekend"), ("Garantie", "Op elk resultaat")])) + \
+                stats([("Dezelfde dag", "Ter plaatse bij spoed"), ("08:00–17:00", "Dagelijks bereikbaar"), ("7/7", "Ook in het weekend"), ("Discreet", "Onopvallende voertuigen")])) + \
         section(head("Aan de telefoon", "Wat we je vragen") + f'''<div class="split">
       <div class="prose"><p>Om je zo snel mogelijk te helpen, stellen we aan de telefoon een paar korte vragen. Zo weten we welke specialist en welk materiaal we meenemen, en hoe snel we moeten komen.</p><p>Heb je een foto van het dier, de keutels of het nest? Die helpt ons enorm. Je kunt hem na het gesprek mailen naar <a href="mailto:{MAIL}">{E(MAIL)}</a>.</p></div>
       <div class="card">{tile("list-checks")}<h3>Handig om bij de hand te hebben</h3>{checklist(SPOED_ASK)}</div>
@@ -792,7 +793,7 @@ built.append(page("spoed", "Spoedhulp bij ongedierte", f"Acute overlast van ratt
 
 
 # --- over ons
-VALUES = [("target", "Resultaatgericht", "We stoppen pas als het probleem echt is opgelost. Met garantie op resultaat."),
+VALUES = [("target", "Resultaatgericht", "We stoppen pas als het probleem echt is opgelost. Bij muizen en ratten met garantie, afhankelijk van het pakket."),
           ("heart-handshake", "Klantgericht", "Jouw situatie staat centraal. We luisteren, adviseren en doen wat we beloven."),
           ("handshake", "Betrouwbaar", "Een duidelijke werkwijze, eerlijke prijzen en afspraken die we nakomen."),
           ("sparkles", "Vooruitstrevend", "We werken met de nieuwste technieken en middelen, en alleen waar ze nodig zijn.")]
@@ -801,7 +802,7 @@ IPM_STEPS = [("search", "Voorkomen", "We kijken naar de oorzaak: voedsel, vocht,
              ("brick-wall", "Weren", "We dichten kieren, plaatsen roosters, gaas of rattenkleppen en houden ongedierte zo buiten."),
              ("target", "Bestrijden", "Pas als het nodig is, zetten we middelen in. Gericht, in de juiste dosis en op de juiste plek.")]
 EXPECT = ["Uitleg over wat er aan de hand is en wat we doen", "Vooraf een duidelijke prijs, zonder verborgen kosten", "Middelen alleen waar ze echt nodig zijn",
-          "Een controlebezoek en garantie op het resultaat", "Eerlijk advies, ook als je het zelf kunt oplossen", "Discretie: onopvallende voertuigen en kleding"]
+          "Een controlebezoek, en bij muizen en ratten garantie (per pakket)", "Eerlijk advies, ook als je het zelf kunt oplossen", "Discretie: onopvallende voertuigen en kleding"]
 
 
 def over_main(root):
@@ -822,7 +823,7 @@ def over_main(root):
         (section(head("Reviews", "Wat klanten zeggen") + reviews(), "alt") if REVIEWS else "") + \
         section(cta(root, "Kennismaken?", f"Bel ons op {E(TEL)} of vraag een inspectie aan. We denken graag met je mee."))
 
-built.append(page("over-ons", "Over ons", "Maak kennis met Blauweschild: ongediertebestrijding volgens IPM, met garantie op resultaat en actief in heel Nederland.", over_main))
+built.append(page("over-ons", "Over ons", "Maak kennis met Blauweschild: ongediertebestrijding volgens IPM, wij komen bij u, door heel Nederland.", over_main))
 
 
 # --- vacatures
@@ -912,6 +913,7 @@ def contact_main(root):
             <dt>E-mail</dt><dd><a href="mailto:{MAIL}">{E(MAIL)}</a></dd>
             <dt>Open</dt><dd>7 dagen per week, 08:00–17:00</dd>
             <dt>Werkgebied</dt><dd><a href="{u(root, "locaties")}">Heel Nederland</a></dd>
+            <dt>Adres</dt><dd>Geen bezoekadres, wij komen bij u</dd>
           </dl>
         </div>
       </aside>
