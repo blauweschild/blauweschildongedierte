@@ -9,8 +9,8 @@ MAIL = "blauweschildAE@outlook.com"
 # Korte balk met zekerheden onder de paginakop
 TRUST = [
     ("timer", "Binnen 24 uur", "bij je ter plaatse"),
-    ("shield-check", "Garantie", "op elk resultaat"),
-    ("badge-check", "Gecertificeerd", "vakkundige specialisten"),
+    ("shield-check", "Garantie", "bij muizen en ratten"),
+    ("badge-check", "Volgens IPM", "eerst begrijpen, dan bestrijden"),
     ("eye-off", "Discreet", "onopvallende voertuigen"),
 ]
 
@@ -24,8 +24,8 @@ STEPS = [
 WHY = [
     ("timer", "Snelle service", "Binnen 24 uur bij je ter plaatse. Bij spoed helpen we je dezelfde dag nog, ook in het weekend."),
     ("eye-off", "Discreet", "Onopvallende voertuigen en een rustige werkwijze. Je buren hoeven niet te weten dat wij er zijn."),
-    ("shield-check", "Garantie", "Komt het ongedierte binnen de garantieperiode terug? Dan komen we kosteloos terug om het opnieuw te behandelen."),
-    ("award", "Vakkundige specialisten", "Gecertificeerde vakmensen die ongedierte bij de bron aanpakken en je uitleggen hoe je herhaling voorkomt."),
+    ("shield-check", "Garantie", "Bij muizen en ratten krijg je garantie. Hoe lang en wat erbij hoort, hangt af van het pakket dat je kiest. Dat staat altijd in de offerte."),
+    ("award", "Vakkundige aanpak", "We pakken ongedierte bij de bron aan en leggen je uit hoe je herhaling voorkomt."),
 ]
 
 STATS = [
@@ -45,7 +45,7 @@ FAQ = [
     ("Wat kost ongediertebestrijding?", "Dat hangt af van het soort ongedierte, hoe ernstig de plaag is en hoe groot de ruimte is. Na de inspectie krijg je een vrijblijvende offerte met een vaste prijs. We werken met duidelijke prijzen, zonder verborgen kosten."),
     ("Hoe snel kunnen jullie komen?", "Bij een gewone melding zijn we binnen 24 uur bij je. Bij spoed, zoals ratten in huis, een wespennest bij de voordeur of bedwantsen, helpen we je dezelfde dag nog. Bel ons voor de snelste beschikbaarheid."),
     ("Is de bestrijding veilig voor kinderen en huisdieren?", "Ja. We werken volgens IPM en gebruiken alleen middelen waar het nodig is, op plekken waar kinderen en huisdieren niet bij kunnen. Je hoort vooraf welke voorzorgsmaatregelen je eventueel moet nemen."),
-    ("Geven jullie garantie?", "Ja, we geven garantie op al onze behandelingen. Komt het ongedierte binnen de garantieperiode terug, dan komen we kosteloos terug om het opnieuw te behandelen."),
+    ("Geven jullie garantie?", "Bij muizen en ratten geven we garantie. Hoe lang die geldt en wat eronder valt, hangt af van het pakket dat je kiest; dat staat altijd duidelijk in de offerte. Bij andere plaagdieren plannen we waar nodig een controlebezoek."),
     ("Werken jullie ook in het weekend?", "Ja, we zijn 7 dagen per week bereikbaar van 08:00 tot 17:00. Bij spoed kun je ons ook buiten deze tijden bellen."),
     ("Moet ik mijn huis uit tijdens de behandeling?", "Meestal niet. Bij de meeste behandelingen kun je gewoon thuisblijven. Bij een warmtebehandeling tegen bedwantsen of een behandeling met spuitmiddelen vragen we je soms een paar uur weg te blijven. Dat hoor je altijd vooraf."),
     ("Werken jullie ook voor bedrijven?", "Ja. We helpen horeca, kantoren, winkels, VvE's, verhuurders en andere bedrijven. Voor bedrijven bieden we naast losse bestrijding ook preventieve controles, zodat je aantoonbaar werk maakt van ongediertewering."),
@@ -104,9 +104,9 @@ PESTS = [
       ("Inspectie", "We zoeken keutels, looproutes en nesten, en controleren leidingdoorvoeren, ventilatieroosters, de kruipruimte en de aansluiting van het dak."),
       ("Bestrijding", "We plaatsen professionele klemmen en afgesloten lokaasdozen op de looproutes, buiten bereik van kinderen en huisdieren."),
       ("Muisdicht maken", "Kieren en doorvoeren dichten we met staalwol, kit of gaas. Waar nodig plaatsen we muisdichte roosters."),
-      ("Controle", "Bij een controlebezoek kijken we of er nog activiteit is, ruimen we vallen en lokaas op en geven we garantie."),
+      ("Controle", "Bij een controlebezoek kijken we of er nog activiteit is, ruimen we vallen en lokaas op. Garantie hangt af van het pakket."),
     ],
-    ticks=["Snelle en effectieve bestrijding", "Kieren en doorvoeren muisdicht maken", "Veilig voor kinderen en huisdieren", "Nazorg en garantie"],
+    ticks=["Snelle en effectieve bestrijding", "Kieren en doorvoeren muisdicht maken", "Veilig voor kinderen en huisdieren", "Nazorg en garantie (per pakket)"],
     tips=[
       "Bewaar voedsel, ook diervoer en vogelzaad, in afgesloten bakken.",
       "Controleer leidingdoorvoeren onder het aanrecht en achter de wasmachine.",
@@ -148,9 +148,9 @@ PESTS = [
       ("Inspectie", "We stellen de omvang van de plaag vast en zoeken naar holen, looproutes en toegangen, binnen en buiten."),
       ("Rioolinspectie", "Waar nodig kijken we met een camera in het riool. Zo vinden we kapotte of losgeraakte leidingen."),
       ("Bestrijding en weren", "We plaatsen professionele middelen in afgesloten stations en sluiten toegangen af, zo nodig met een rattenklep."),
-      ("Controle en garantie", "We controleren het resultaat, ruimen middelen op en geven garantie op de behandeling."),
+      ("Controle en garantie", "We controleren het resultaat, ruimen middelen op. Garantie hangt af van het pakket."),
     ],
-    ticks=["Grondige inspectie en probleemanalyse", "Camera-inspectie van het riool", "Toegangen afsluiten en rattenkleppen plaatsen", "Controle en garantie op resultaat"],
+    ticks=["Grondige inspectie en probleemanalyse", "Camera-inspectie van het riool", "Toegangen afsluiten en rattenkleppen plaatsen", "Controle en garantie (per pakket)"],
     tips=[
       "Zet afval in een goed afsluitbare container, nooit los in zakken buiten.",
       "Voer vogels met mate en ruim gevallen voer en fruit op.",
@@ -232,9 +232,9 @@ PESTS = [
       ("Inspectie", "We controleren bed, matras, naden, meubels, plinten en stopcontacten in alle kamers die besmet kunnen zijn."),
       ("Voorbereiding", "Je krijgt een duidelijke lijst: wat je wast op 60 °C, wat je in zakken doet en wat kan blijven staan."),
       ("Behandeling", "We verwarmen de ruimte tot een temperatuur waarbij alle stadia sterven en behandelen kieren waar nodig gericht."),
-      ("Controle", "Bij een controlebezoek checken we of er nog activiteit is. Je krijgt garantie op het resultaat."),
+      ("Controle", "Bij een controlebezoek checken we of er nog activiteit is."),
     ],
-    ticks=["Bestrijding in alle levensstadia, ook de eieren", "Warmtebehandeling waar mogelijk, middelen waar nodig", "Discreet, met onopvallende voertuigen", "Controle en garantie"],
+    ticks=["Bestrijding in alle levensstadia, ook de eieren", "Warmtebehandeling waar mogelijk, middelen waar nodig", "Discreet, met onopvallende voertuigen", "Controlebezoek"],
     tips=[
       "Zet je koffer na een reis niet op het bed, maar op een harde vloer of in de badkamer.",
       "Was kleding na een reis direct op 60 °C of droog hem een half uur heet in de droger.",
@@ -276,7 +276,7 @@ PESTS = [
       ("Behandeling", "We behandelen vloeren, naden, meubels en ligplekken met een middel dat ook larven stopt."),
       ("Nazorg", "Je blijft enkele weken goed stofzuigen. Bij een controlebezoek kijken we of de plaag weg is."),
     ],
-    ticks=["Huis en ligplekken in één behandeling", "Afgestemd op de behandeling van je huisdier", "Advies om de cyclus te breken", "Controle en garantie"],
+    ticks=["Huis en ligplekken in één behandeling", "Afgestemd op de behandeling van je huisdier", "Advies om de cyclus te breken", "Controlebezoek"],
     tips=[
       "Behandel je huisdier het hele jaar door tegen vlooien, in overleg met de dierenarts.",
       "Stofzuig dagelijks, ook naden en kieren, en gooi de stofzuigerzak meteen weg.",
@@ -360,7 +360,7 @@ PESTS = [
       ("Monitoring", "Met lijmvallen meten we of de aantallen dalen. Waar nodig zetten we een aanvullende behandeling in."),
       ("Controle", "Na 2 à 3 weken komen we terug om het resultaat te controleren en waar nodig bij te behandelen."),
     ],
-    ticks=["Bestrijding in alle levensstadia", "Professionele gelmethode", "Discreet, ook voor bedrijven", "Controlebezoek en garantie"],
+    ticks=["Bestrijding in alle levensstadia", "Professionele gelmethode", "Discreet, ook voor bedrijven", "Controlebezoek"],
     tips=[
       "Laat geen vuile vaat of etensresten 's nachts staan.",
       "Maak de ruimte achter en onder koelkast en fornuis regelmatig schoon.",
