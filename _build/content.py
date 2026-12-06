@@ -2,8 +2,8 @@
 #   python3 _build/build.py
 # De HTML-pagina's worden dan opnieuw gemaakt.
 
-TEL = "085 060 5985"
-TEL_HREF = "tel:+31850605985"
+TEL = "06 5739 2890"
+TEL_HREF = "tel:+31657392890"
 MAIL = "blauweschildAE@outlook.com"
 
 # Korte balk met zekerheden onder de paginakop
